@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Insights - Real-time Climate Data Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>🌍 Climate Insights</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#calculator" class="nav-link">Carbon Calculator</a>
+                <a href="#news" class="nav-link">Climate News</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Global Climate Dashboard</h2>
+                    <p>Real-time climate data and trends from around the world</p>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">🌡️</div>
+                        <div class="metric-content">
+                            <h3>Global Temperature</h3>
+                            <div class="metric-value" id="global-temp">Loading...</div>
+                            <div class="metric-change" id="temp-change">+1.2°C since 1880</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">💨</div>
+                        <div class="metric-content">
+                            <h3>CO₂ Levels</h3>
+                            <div class="metric-value" id="co2-level">Loading...</div>
+                            <div class="metric-change" id="co2-change">+2.1 ppm this year</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🧊</div>
+                        <div class="metric-content">
+                            <h3>Arctic Ice</h3>
+                            <div class="metric-value" id="ice-extent">Loading...</div>
+                            <div class="metric-change" id="ice-change">-13% per decade</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🌊</div>
+                        <div class="metric-content">
+                            <h3>Sea Level</h3>
+                            <div class="metric-value" id="sea-level">Loading...</div>
+                            <div class="metric-change" id="sea-change">+3.3 mm/year</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Temperature Trends (Last 7 Days)</h3>
+                        <canvas id="temperatureChart" width="400" height="200"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>CO₂ Concentration (Last 3 Months)</h3>
+                        <canvas id="co2Chart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- Climate Map -->
+                <div class="map-container">
+                    <h3>Global Temperature Map</h3>
+                    <div id="climateMap"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carbon Calculator Section -->
+        <section id="calculator" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Carbon Footprint Calculator</h2>
+                    <p>Calculate your personal carbon footprint and get reduction tips</p>
+                </div>
+
+                <div class="calculator-grid">
+                    <div class="calculator-form">
+                        <div class="form-group">
+                            <label>Transportation</label>
+                            <div class="input-group">
+                                <input type="number" id="car-miles" placeholder="Car miles per week">
+                                <span>miles/week</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="number" id="flights" placeholder="Flights per year">
+                                <span>flights/year</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Energy Usage</label>
+                            <div class="input-group">
+                                <input type="number" id="electricity" placeholder="Monthly electricity bill">
+                                <span>$/month</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="number" id="gas" placeholder="Monthly gas bill">
+                                <span>$/month</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Lifestyle</label>
+                            <select id="diet">
+                                <option value="meat">Meat-heavy diet</option>
+                                <option value="moderate">Moderate meat</option>
+                                <option value="vegetarian">Vegetarian</option>
+                                <option value="vegan">Vegan</option>
+                            </select>
+                            <div class="input-group">
+                                <input type="number" id="waste" placeholder="Waste bags per week">
+                                <span>bags/week</span>
+                            </div>
+                        </div>
+
+                        <button class="calculate-btn" onclick="calculateFootprint()">Calculate Footprint</button>
+                    </div>
+
+                    <div class="results-panel">
+                        <div id="footprint-result">
+                            <div class="result-circle">
+                                <div class="result-value" id="total-footprint">0</div>
+                                <div class="result-unit">tons CO₂/year</div>
+                            </div>
+                        </div>
+                        <div id="recommendations"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Climate News Section -->
+        <section id="news" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Latest Climate News</h2>
+                    <p>Stay updated with the latest climate science and environmental news</p>
+                </div>
+                <div class="news-grid" id="news-container">
+                    <!-- News articles will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Climate Insights. Built for SDG 13 - Climate Action</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
